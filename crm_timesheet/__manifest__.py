@@ -9,11 +9,13 @@
 {
     "name": "CRM Timesheet",
     "category": "Customer Relationship Management",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "depends": ["crm", "hr_timesheet_time_control"],
     "data": [
         "security/ir.model.access.csv",
         "views/crm_lead_view.xml",
+        "views/crm_team_view.xml",
+        "views/hr_timesheet_stop_view.xml",
         "views/hr_timesheet_view.xml",
     ],
     "author": "Tecnativa, Odoo Community Association (OCA)",
