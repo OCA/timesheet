@@ -7,7 +7,6 @@
             <form string="Stop work">
                 <sheet>
                     <group>
-                        <field name="analytic_line_id" invisible="1" />
                         <field name="name" placeholder="What did you do?" />
                     </group>
                     <footer>

@@ -6,7 +6,6 @@
         <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree" />
         <field name="arch" type="xml">
             <field name="task_id" position="after">
-                <field name="lead_id" column_invisible="1" />
                 <field
                     name="lead_id"
                     column_invisible="context.get('base_model_name') == 'crm.lead'"

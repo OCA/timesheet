@@ -12,7 +12,8 @@
                     name="button_start_work"
                     string="Start work"
                     type="object"
-                    icon="fa-play-circle text-success"
+                    icon="play_circle"
+                    icon_class="text-success"
                     invisible="show_time_control != 'start'"
                     class="oe_stat_button"
                     groups="hr_timesheet.group_hr_timesheet_user"
@@ -21,7 +22,8 @@
                     name="button_end_work"
                     string="Stop work"
                     type="object"
-                    icon="fa-stop-circle text-warning"
+                    icon="stop_circle"
+                    icon_class="text-warning"
                     invisible="show_time_control != 'stop'"
                     class="oe_stat_button"
                     groups="hr_timesheet.group_hr_timesheet_user"
@@ -54,7 +56,6 @@
                     >
                         <list editable="top" string="Timesheet Activities">
                             <field name="date" />
-                            <field name="user_id" column_invisible="True" />
                             <field
                                 name="employee_id"
                                 widget="many2one_avatar_employee"
@@ -69,8 +70,6 @@
                                 widget="timesheet_uom"
                                 decoration-danger="unit_amount &gt; 24 or unit_amount &lt; 0"
                             />
-                            <field name="project_id" column_invisible="True" />
-                            <field name="company_id" column_invisible="True" />
                         </list>
                         <kanban class="o_kanban_mobile">
                             <templates>
@@ -130,25 +129,23 @@
                 <a
                     name="button_start_work"
                     invisible="show_time_control != 'start'"
-                    class="o_kanban_inline_block text-success"
-                    string="Start work"
+                    class="o_kanban_inline_block oi oi-lg text-success"
+                    data-icon="play_circle"
                     tabindex="-1"
                     type="object"
+                    title="Start work"
                     groups="hr_timesheet.group_hr_timesheet_user"
-                >
-                    <i class="fa fa-lg fa-play-circle" title="Start" />
-                </a>
+                />
                 <a
                     name="button_end_work"
                     invisible="show_time_control != 'stop'"
-                    class="o_kanban_inline_block text-warning"
-                    string="Stop work"
+                    class="o_kanban_inline_block oi oi-lg text-warning"
+                    data-icon="stop_circle"
                     tabindex="-1"
                     type="object"
+                    title="Stop work"
                     groups="hr_timesheet.group_hr_timesheet_user"
-                >
-                    <i class="fa fa-lg fa-stop-circle" title="Stop" />
-                </a>
+                />
             </xpath>
         </field>
     </record>
@@ -170,7 +167,8 @@
                     string="Start work"
                     tabindex="-1"
                     type="object"
-                    icon="fa-play-circle text-success"
+                    icon="play_circle"
+                    icon_class="text-success"
                     invisible="show_time_control != 'start'"
                     class="oe_stat_button"
                     groups="hr_timesheet.group_hr_timesheet_user"
@@ -180,7 +178,8 @@
                     string="Stop work"
                     tabindex="-1"
                     type="object"
-                    icon="fa-stop-circle text-warning"
+                    icon="stop_circle"
+                    icon_class="text-warning"
                     invisible="show_time_control != 'stop'"
                     class="oe_stat_button"
                     groups="hr_timesheet.group_hr_timesheet_user"
@@ -198,25 +197,23 @@
                 <a
                     name="button_start_work"
                     invisible="show_time_control != 'start'"
-                    class="o_kanban_inline_block text-success"
-                    string="Start work"
+                    class="o_kanban_inline_block oi oi-lg text-success"
+                    data-icon="play_circle"
                     tabindex="-1"
                     type="object"
+                    title="Start work"
                     groups="hr_timesheet.group_hr_timesheet_user"
-                >
-                    <i class="fa fa-lg fa-play-circle" title="Start" />
-                </a>
+                />
                 <a
                     name="button_end_work"
                     invisible="show_time_control != 'stop'"
-                    class="o_kanban_inline_block text-warning"
-                    string="Stop work"
+                    class="o_kanban_inline_block oi oi-lg text-warning"
+                    data-icon="stop_circle"
                     tabindex="-1"
                     type="object"
+                    title="Stop work"
                     groups="hr_timesheet.group_hr_timesheet_user"
-                >
-                    <i class="fa fa-lg fa-stop-circle" title="Stop" />
-                </a>
+                />
             </xpath>
         </field>
     </record>
@@ -238,7 +235,8 @@
                     string="Start work"
                     tabindex="-1"
                     type="object"
-                    icon="fa-play-circle text-success"
+                    icon="play_circle"
+                    icon_class="text-success"
                     invisible="show_time_control != 'start'"
                     class="oe_stat_button"
                     groups="hr_timesheet.group_hr_timesheet_user"
@@ -248,7 +246,8 @@
                     string="Stop work"
                     tabindex="-1"
                     type="object"
-                    icon="fa-stop-circle text-warning"
+                    icon="stop_circle"
+                    icon_class="text-warning"
                     invisible="show_time_control != 'stop'"
                     class="oe_stat_button"
                     groups="hr_timesheet.group_hr_timesheet_user"
