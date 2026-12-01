@@ -8,6 +8,11 @@ export class TimesheetCalendarCommonRenderer extends CalendarCommonRenderer {
 
         return result;
     }
+
+    onDblClick(info) {
+        this.popover.close();
+        super.onDblClick(info);
+    }
 }
 TimesheetCalendarCommonRenderer.components = {
     ...CalendarCommonRenderer.components,
