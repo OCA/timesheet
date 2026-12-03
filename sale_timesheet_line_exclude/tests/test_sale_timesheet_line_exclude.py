@@ -337,3 +337,42 @@ class TestSaleTimesheetLineExclude(common.TransactionCase):
         self.assertEqual(self.sale_order_line.qty_invoiced, 2)
         with self.assertRaises(ValidationError):
             timesheet1.write({"exclude_from_sale_order": True})
+
+    def test_invoice_excluded_timesheet_with_sale_line(self):
+        """A stale Sale Order Item on an excluded timesheet is not invoiced.
+
+        Legacy data (a direct SQL update, or a row migrated from 14.0) can
+        have the flag set while the timesheet keeps its ``so_line``: the
+        hours must not be counted in ``qty_delivered`` nor linked to the
+        next invoice.
+        """
+        timesheet = self.SudoAccountAnalyticLine.create(
+            {
+                "project_id": self.task.project_id.id,
+                "task_id": self.task.id,
+                "name": "Entry #1-1",
+                "unit_amount": 1,
+                "employee_id": self.employee.id,
+                "account_id": self.project.account_id.id,
+            }
+        )
+        excluded_timesheet = self.SudoAccountAnalyticLine.create(
+            {
+                "project_id": self.task.project_id.id,
+                "task_id": self.task.id,
+                "name": "Entry #1-2",
+                "unit_amount": 2,
+                "employee_id": self.employee.id,
+                "exclude_from_sale_order": True,
+                "account_id": self.project.account_id.id,
+            }
+        )
+        excluded_timesheet.write({"so_line": self.sale_order_line.id})
+
+        self.assertEqual(self.sale_order_line.qty_delivered, 1)
+        self.assertEqual(self.sale_order_line.qty_to_invoice, 1)
+        self.sale_order._create_invoices()
+        self.assertTrue(timesheet.timesheet_invoice_id)
+        self.assertFalse(excluded_timesheet.timesheet_invoice_id)
+        self.assertEqual(self.sale_order_line.qty_invoiced, 1)
+        self.assertEqual(self.sale_order_line.qty_to_invoice, 0)
