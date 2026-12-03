@@ -14,7 +14,6 @@
     "auto_install": False,
     "depends": [
         "hr_timesheet",
-        "hr_hourly_cost",
     ],
     "data": [
         "security/ir.model.access.csv",
