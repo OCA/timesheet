@@ -16,6 +16,8 @@ from odoo.addons.hr_timesheet_time_control.tests import (
 class AccountAnalyticLineCase(
     test_project_timesheet_time_control.TestProjectTimesheetTimeControlBase
 ):
+    _test_user_groups = ()
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
