@@ -223,6 +223,28 @@ class TestRounded(TestCommonSaleTimesheet):
         self.assertAlmostEqual(self.sale_order.order_line.qty_to_invoice, 4.0)
         self.assertAlmostEqual(self.sale_order.order_line.qty_invoiced, 0)
 
+    def test_sale_order_qty_rounded_zero(self):
+        # A rounded amount of 0.0 must be used as is,
+        # not replaced by the unrounded unit_amount
+        self.create_analytic_line(unit_amount=1.5, unit_amount_rounded=0.0)
+        self.create_analytic_line(unit_amount=1.5, unit_amount_rounded=0.0)
+        self.assertAlmostEqual(self.sale_order.order_line.qty_delivered, 0.0)
+        self.assertAlmostEqual(self.sale_order.order_line.qty_to_invoice, 0.0)
+
+    def test_analytic_line_read_group_rounded_zero(self):
+        line = self.create_analytic_line(unit_amount=1.5, unit_amount_rounded=0.0)
+        groupby = ["product_uom_id", "so_line"]
+        aggregates = ["unit_amount:sum"]
+        data = line.with_context(timesheet_rounding=True)._read_group(
+            [("id", "=", line.id)], groupby, aggregates
+        )
+        self.assertEqual(data[0][len(groupby)], 0.0)
+
+    def test_analytic_line_read_rounded_zero(self):
+        line = self.create_analytic_line(unit_amount=1.5, unit_amount_rounded=0.0)
+        res = line.with_context(timesheet_rounding=True).read(["unit_amount"])
+        self.assertEqual(res[0]["unit_amount"], 0.0)
+
     def test_calc_rounded_amount_method(self):
         aal = self.env["account.analytic.line"]
         rounding_unit = 0.25
