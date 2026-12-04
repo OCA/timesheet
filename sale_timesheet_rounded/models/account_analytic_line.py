@@ -112,7 +112,8 @@ class AccountAnalyticLine(models.Model):
                 )
                 for rec_index, rec in enumerate(res):
                     rec_list = list(rec)
-                    if rec[rec_uar_field_index]:
+                    # 0.0 is a valid rounded amount: only fall back when unset
+                    if rec[rec_uar_field_index] is not None:
                         rec_list[rec_ua_field_index] = rec[rec_uar_field_index]
                     # .../addons/sale/models/sale_order_line.py#L737
                     # Dealing with sale.order.line case which hardcode
@@ -141,6 +142,6 @@ class AccountAnalyticLine(models.Model):
         if ctx_ts_rounded and read_unit_amount:
             # To set the unit_amount_rounded value instead of unit_amount
             for rec in res:
-                if rec.get("unit_amount_rounded"):
+                if rec.get("unit_amount_rounded") is not None:
                     rec["unit_amount"] = rec["unit_amount_rounded"]
         return res
