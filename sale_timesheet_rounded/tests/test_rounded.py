@@ -419,8 +419,8 @@ class TestRounded(TestCommonSaleTimesheet):
     def test_read_group_with_zero_rounded_amount(self):
         """Test _read_group when unit_amount_rounded is 0.
 
-        When unit_amount_rounded is 0 or False, the original unit_amount
-        should not be replaced in the aggregation result.
+        A zero rounded amount must replace the original unit_amount
+        in the aggregation result.
         """
         line = self.env["account.analytic.line"]
         # Create line with unit_amount_rounded = 0
@@ -436,10 +436,9 @@ class TestRounded(TestCommonSaleTimesheet):
             groupby,
             aggregates,
         )
-        # When unit_amount_rounded is 0, unit_amount should remain as is
-        # The line 115 condition is False, so no replacement happens
+        # A zero rounded amount must not fall back to the original amount.
         self.assertEqual(
-            data[0][len(groupby) + aggregates.index("unit_amount:sum")], 1.0
+            data[0][len(groupby) + aggregates.index("unit_amount:sum")], 0.0
         )
 
     def test_read_group_without_timesheet_rounding_context(self):
@@ -523,13 +522,13 @@ class TestRounded(TestCommonSaleTimesheet):
     def test_read_with_zero_unit_amount_rounded(self):
         """Test read when unit_amount_rounded is 0.
 
-        When unit_amount_rounded is 0, it should not replace unit_amount.
+        When unit_amount_rounded is 0, it must replace unit_amount.
         """
         line = self.create_analytic_line(unit_amount=1)
         line.unit_amount_rounded = 0
         result = line.with_context(timesheet_rounding=True).read(["unit_amount"])
-        # When unit_amount_rounded is 0, unit_amount should not be replaced
-        self.assertEqual(result[0]["unit_amount"], 1.0)
+        # A zero rounded amount must not fall back to the original amount.
+        self.assertEqual(result[0]["unit_amount"], 0.0)
         self.assertEqual(result[0]["unit_amount_rounded"], 0.0)
 
     def test_wizard_create_invoices_with_timesheet_no_recompute(self):
