@@ -42,3 +42,20 @@ registry.category("web_tour.tours").add("hr_timesheet_portal_tour", {
         },
     ],
 });
+
+// Adding a line fails for this user (no employee): the error must be shown
+registry.category("web_tour.tours").add("hr_timesheet_portal_error_tour", {
+    steps: () => [
+        {
+            content: "Add a timesheet line",
+            trigger: `${ROOT} h5:has(.hr_timesheet_portal_add)`,
+            run(helpers) {
+                helpers.anchor.querySelector(".hr_timesheet_portal_add").click();
+            },
+        },
+        {
+            content: "The error is shown",
+            trigger: `${ROOT} > div.alert-danger`,
+        },
+    ],
+});

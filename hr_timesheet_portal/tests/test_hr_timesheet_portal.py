@@ -3,6 +3,7 @@
 
 from odoo.exceptions import AccessError
 from odoo.tests import HttpCase, new_test_user, tagged
+from odoo.tools import mute_logger
 
 
 @tagged("post_install", "-at_install")
@@ -85,4 +86,22 @@ class TestHrTimesheetPortal(HttpCase):
             self.env["account.analytic.line"].search(
                 [("task_id", "=", self.task.id), ("name", "=", "Portal tour line")]
             )
+        )
+
+    def test_portal_tour_error(self):
+        user = new_test_user(
+            self.env,
+            login="hr_timesheet_portal_no_employee",
+            groups="base.group_portal,hr_timesheet_portal.group_hr_timesheet_portal",
+        )
+        self.task.message_subscribe(partner_ids=user.partner_id.ids)
+        # The server refusing to create the line is expected here
+        with mute_logger("odoo.http"):
+            self.start_tour(
+                f"/my/tasks/{self.task.id}",
+                "hr_timesheet_portal_error_tour",
+                login=user.login,
+            )
+        self.assertFalse(
+            self.env["account.analytic.line"].search([("task_id", "=", self.task.id)])
         )

@@ -44,7 +44,7 @@ export class HrTimesheetPortal extends Interaction {
     }
 
     async addLine() {
-        const [lineId] = await this.callWithBlockedUi(() =>
+        const lineIds = await this.callWithBlockedUi(() =>
             this.services.orm.create("account.analytic.line", [
                 {
                     user_id: user.userId,
@@ -56,9 +56,10 @@ export class HrTimesheetPortal extends Interaction {
                 },
             ])
         );
-        if (lineId) {
+        // Undefined if the call failed, in which case the error is shown
+        if (lineIds) {
             await this.reloadTimesheets();
-            this.editLine(lineId);
+            this.editLine(lineIds[0]);
         }
     }
 
