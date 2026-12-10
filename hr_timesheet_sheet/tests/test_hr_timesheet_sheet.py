@@ -1037,3 +1037,23 @@ class TestHrTimesheetSheet(TestHrTimesheetSheetCommon):
             self.assertTrue(aal2.exists())
         # but be sure they are merged on save
         self.assertEqual(len((aal1 + aal2).exists()), 1)
+
+    def test_possible_reviewers_implied_groups(self):
+        """Users of a group implying the reviewer group can review"""
+        admin = new_test_user(
+            self.env,
+            login="test_timesheet_admin",
+            groups="hr_timesheet.group_timesheet_manager",
+            company_id=self.company.id,
+        )
+        hr_manager = new_test_user(
+            self.env,
+            login="test_hr_manager",
+            groups="hr.group_hr_manager",
+            company_id=self.company.id,
+        )
+        sheet = self.sheet_model.with_user(self.user).create({})
+        sheet.review_policy = "timesheet_manager"
+        self.assertIn(admin, sheet._get_possible_reviewers())
+        sheet.review_policy = "hr"
+        self.assertIn(hr_manager, sheet._get_possible_reviewers())
