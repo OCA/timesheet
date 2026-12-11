@@ -195,13 +195,13 @@ class AccountAnalyticLine(models.Model):
                 )
             )
         date_today = fields.Date.context_today(self)
-        date_time_today = datetime.combine(date_today, record.date_time.time())
-        date_time_end_today = datetime.combine(
-            date_today,
-            record.date_time_end.time()
-            if record.date_time_end
-            else date_time_today.time(),
+        # date_time is in UTC: keep its local time of day on today's date
+        date_time_today = self._combine_date_with_local_time(
+            date_today, record.date_time, record.employee_id
         )
+        date_time_end_today = date_time_today
+        if record.date_time_end:
+            date_time_end_today += record.date_time_end - record.date_time
         defaults = {
             "date": date_today,
             "date_time": date_time_today,
