@@ -41,6 +41,13 @@ class TestHrTimesheetPortal(HttpCase):
         cls.other_task = Task.create(
             {"name": "Other Task", "project_id": cls.other_project.id}
         )
+        # Someone else logging time on the followed task
+        cls.other_user = new_test_user(
+            cls.env, login="hr_timesheet_portal_other", groups="base.group_user"
+        )
+        cls.other_employee = cls.env["hr.employee"].create(
+            {"name": "Other Employee", "user_id": cls.other_user.id}
+        )
 
     def _line_values(self, task, **values):
         return {
@@ -75,6 +82,41 @@ class TestHrTimesheetPortal(HttpCase):
             line.with_user(self.portal_user).write({"unit_amount": 3})
         with self.assertRaises(AccessError):
             line.with_user(self.portal_user).unlink()
+
+    def _other_line_values(self, task, **values):
+        return self._line_values(
+            task,
+            employee_id=self.other_employee.id,
+            user_id=self.other_user.id,
+            **values,
+        )
+
+    def test_portal_user_reads_lines_of_others_on_followed_task(self):
+        line = self.env["account.analytic.line"].create(
+            self._other_line_values(self.task, name="Other line")
+        )
+        self.assertEqual(line.with_user(self.portal_user).name, "Other line")
+
+    def test_portal_user_cannot_delete_lines_of_others(self):
+        line = self.env["account.analytic.line"].create(
+            self._other_line_values(self.task)
+        )
+        with self.assertRaises(AccessError):
+            line.with_user(self.portal_user).unlink()
+
+    def test_portal_user_cannot_create_lines_for_others(self):
+        lines = self.env["account.analytic.line"].with_user(self.portal_user)
+        with self.assertRaises(AccessError):
+            lines.create(self._other_line_values(self.task))
+
+    def test_portal_user_cannot_give_own_lines_to_others(self):
+        line = (
+            self.env["account.analytic.line"]
+            .with_user(self.portal_user)
+            .create(self._line_values(self.task))
+        )
+        with self.assertRaises(AccessError):
+            line.write({"employee_id": self.other_employee.id})
 
     def test_portal_tour(self):
         self.start_tour(
