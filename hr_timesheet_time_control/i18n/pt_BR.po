@@ -374,27 +374,3 @@ msgstr "e começou em"
 #: model_terms:ir.ui.view,arch_db:hr_timesheet_time_control.hr_timesheet_switch_form
 msgid "hour(s)."
 msgstr "hora(s)."
-
-#~ msgid "Last Modified on"
-#~ msgstr "Última Modificação em"
-
-#, fuzzy
-#~ msgid "Analytic Account"
-#~ msgstr "Linhas Analíticas"
-
-#~ msgid "Closed"
-#~ msgstr "Fechado"
-
-#, fuzzy
-#~ msgid "Date Time"
-#~ msgstr "Data hora"
-
-#~ msgid ""
-#~ "<i class=\"fa fa-stop-circle\"/>\n"
-#~ "                                Stop"
-#~ msgstr ""
-#~ "<i class=\"fa fa-stop-circle\"/>\n"
-#~ "                                Parar"
-
-#~ msgid "<strong>Duration: </strong>"
-#~ msgstr "<strong>Duração: </strong>"

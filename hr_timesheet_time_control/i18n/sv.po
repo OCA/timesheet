@@ -370,13 +370,3 @@ msgstr "och började på"
 #: model_terms:ir.ui.view,arch_db:hr_timesheet_time_control.hr_timesheet_switch_form
 msgid "hour(s)."
 msgstr "timme(ar)."
-
-#~ msgid "Last Modified on"
-#~ msgstr "Senast ändrad den"
-
-#~ msgid "Closed"
-#~ msgstr "Stängd"
-
-#, fuzzy
-#~ msgid "Date Time"
-#~ msgstr "Datum"

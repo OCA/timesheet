@@ -46,8 +46,8 @@ Installation
 
 This module depends on modules found in these repositories:
 
-- `OCA/timesheet <https://github.com/OCA/timesheet>`__
-- `OCA/web <https://github.com/OCA/web>`__
+-  `OCA/timesheet <https://github.com/OCA/timesheet>`__
+-  `OCA/web <https://github.com/OCA/web>`__
 
 Usage
 =====
@@ -134,26 +134,26 @@ Authors
 Contributors
 ------------
 
-- `Tecnativa <https://www.tecnativa.com>`__:
+-  `Tecnativa <https://www.tecnativa.com>`__:
 
-     - Pedro M. Baeza
-     - Antonio Espinosa
-     - Carlos Dauden
-     - Sergio Teruel
-     - Luis M. ontalba
-     - Ernesto Tejeda
-     - Jairo Llopis
-     - Carlos Roca
-     - David Bañón
+      -  Pedro M. Baeza
+      -  Antonio Espinosa
+      -  Carlos Dauden
+      -  Sergio Teruel
+      -  Luis M. ontalba
+      -  Ernesto Tejeda
+      -  Jairo Llopis
+      -  Carlos Roca
+      -  David Bañón
 
-- `Sygel <https://www.sygel.es>`__:
+-  `Sygel <https://www.sygel.es>`__:
 
-     - Valentín Vinagre
-     - Roger Sans
+      -  Valentín Vinagre
+      -  Roger Sans
 
-- `Portailpro <https://www.portailpro.net>`__:
+-  `Portailpro <https://www.portailpro.net>`__:
 
-     - Simon Leblanc
+      -  Simon Leblanc
 
 Maintainers
 -----------

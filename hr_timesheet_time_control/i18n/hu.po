@@ -349,10 +349,3 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:hr_timesheet_time_control.hr_timesheet_switch_form
 msgid "hour(s)."
 msgstr ""
-
-#~ msgid "Closed"
-#~ msgstr "Lezárt"
-
-#, fuzzy
-#~ msgid "Date Time"
-#~ msgstr "Dátum"

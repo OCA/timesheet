@@ -349,14 +349,3 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:hr_timesheet_time_control.hr_timesheet_switch_form
 msgid "hour(s)."
 msgstr ""
-
-#, fuzzy
-#~ msgid "Analytic Account"
-#~ msgstr "Linha Analítica"
-
-#~ msgid "Closed"
-#~ msgstr "Fechado"
-
-#, fuzzy
-#~ msgid "Date Time"
-#~ msgstr "Data"
