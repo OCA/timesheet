@@ -178,7 +178,7 @@ class AccountAnalyticLine(models.Model):
 
     def button_end_work(self):
         end = fields.Datetime.to_datetime(
-            self.env.context.get("stop_dt", datetime.now())  # noqa: DTZ005
+            self.env.context.get("stop_dt", fields.Datetime.now())
         )
         for line in self:
             if line.unit_amount:

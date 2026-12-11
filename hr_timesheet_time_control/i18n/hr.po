@@ -352,26 +352,3 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:hr_timesheet_time_control.hr_timesheet_switch_form
 msgid "hour(s)."
 msgstr ""
-
-#, fuzzy
-#~ msgid "Analytic Account"
-#~ msgstr "Stavka analitike"
-
-#~ msgid "Closed"
-#~ msgstr "Zatvoreno"
-
-#~ msgid "Tasks in this stage are considered closed."
-#~ msgstr "Zadaci sa ovim statusom smatraju se zatvorenima."
-
-#, fuzzy
-#~ msgid "Date Time"
-#~ msgstr "Datum"
-
-#~ msgid "Close task"
-#~ msgstr "Zatvori zadatak"
-
-#~ msgid "Open task"
-#~ msgstr "Otvori zadatak"
-
-#~ msgid "There isn't any stage with closed check. Please mark any."
-#~ msgstr "Nema etape označene kao završna, molimo označite barem jednu."

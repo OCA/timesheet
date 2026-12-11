@@ -351,26 +351,3 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:hr_timesheet_time_control.hr_timesheet_switch_form
 msgid "hour(s)."
 msgstr ""
-
-#, fuzzy
-#~ msgid "Analytic Account"
-#~ msgstr "Analytische regel"
-
-#~ msgid "Closed"
-#~ msgstr "Gesloten"
-
-#~ msgid "Tasks in this stage are considered closed."
-#~ msgstr "Taken in deze fase worden als gesloten beschouwd."
-
-#, fuzzy
-#~ msgid "Date Time"
-#~ msgstr "Datum"
-
-#~ msgid "Close task"
-#~ msgstr "Sluit taak"
-
-#~ msgid "Open task"
-#~ msgstr "Open taak"
-
-#~ msgid "There isn't any stage with closed check. Please mark any."
-#~ msgstr "Er is geen fase met gesloten controle. Markeer er eentje a.u.b."

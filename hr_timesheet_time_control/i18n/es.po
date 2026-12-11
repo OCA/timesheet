@@ -375,6 +375,3 @@ msgstr "que comenzó el"
 #: model_terms:ir.ui.view,arch_db:hr_timesheet_time_control.hr_timesheet_switch_form
 msgid "hour(s)."
 msgstr "hora(s)."
-
-#~ msgid "Last Modified on"
-#~ msgstr "Última modificación el"

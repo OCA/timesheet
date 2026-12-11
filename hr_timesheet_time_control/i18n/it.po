@@ -380,22 +380,3 @@ msgstr "e avviato alle"
 #: model_terms:ir.ui.view,arch_db:hr_timesheet_time_control.hr_timesheet_switch_form
 msgid "hour(s)."
 msgstr "ora(e)."
-
-#~ msgid "Last Modified on"
-#~ msgstr "Ultima modifica il"
-
-#~ msgid "WBS element"
-#~ msgstr "Elemento WBS"
-
-#~ msgid "Analytic Account"
-#~ msgstr "Conto Analitico"
-
-#~ msgid "Currency"
-#~ msgstr "Valuta"
-
-#~ msgid "Quantity"
-#~ msgstr "Quantità"
-
-#, fuzzy
-#~ msgid "Date Time"
-#~ msgstr "Data"
