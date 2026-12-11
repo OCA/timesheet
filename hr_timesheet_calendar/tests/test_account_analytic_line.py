@@ -189,6 +189,33 @@ class TestAccountAnalyticLine(BaseCommon):
         # Assert the new record is not the same as the original
         self.assertNotEqual(new_record.id, analytic_line.id)
 
+    @freeze_time("2025-04-03 10:00:00")
+    def test_duplicate_today_night_entry(self):
+        """An entry after local midnight is duplicated at the same local
+        time of day, so it stays on today's date."""
+        self.env.user.tz = "Europe/Brussels"
+        # 01:30 - 02:30 on 2025-04-02 in Brussels (UTC+2)
+        analytic_line = self.analytic_line_model.create(
+            {
+                "name": "Night shift",
+                "date_time": datetime(2025, 4, 1, 23, 30),
+                "date_time_end": datetime(2025, 4, 2, 0, 30),
+                "project_id": self.project.id,
+                "employee_id": self.employee.id,
+                "product_uom_id": self.uom_hour.id,
+            }
+        )
+        self.assertEqual(analytic_line.date, date(2025, 4, 2))
+
+        new_record = self.analytic_line_model.browse(
+            self.analytic_line_model.duplicate_today(analytic_line.id)
+        )
+
+        self.assertEqual(new_record.date, date(2025, 4, 3))
+        self.assertEqual(new_record.date_time, datetime(2025, 4, 2, 23, 30))
+        self.assertEqual(new_record.date_time_end, datetime(2025, 4, 3, 0, 30))
+        self.assertEqual(new_record.unit_amount, 1)
+
     @freeze_time("2025-04-02 12:00:00")
     def test_get_default_start_time_now(self):
         """Test the default start time calculation."""
