@@ -216,6 +216,22 @@ class TestAccountAnalyticLine(BaseCommon):
         self.assertEqual(new_record.date_time_end, datetime(2025, 4, 3, 0, 30))
         self.assertEqual(new_record.unit_amount, 1)
 
+    def test_duplicate_today_no_start_time(self):
+        """A line whose start time was removed cannot be duplicated."""
+        analytic_line = self.analytic_line_model.create(
+            {
+                "name": "Test Analytic Line",
+                "date": date(2025, 4, 2),
+                "project_id": self.project.id,
+                "employee_id": self.employee.id,
+            }
+        )
+        analytic_line.date_time = False
+        lines_before = self.analytic_line_model.search_count([])
+        with self.assertRaisesRegex(UserError, "has no start time"):
+            self.analytic_line_model.duplicate_today(analytic_line.id)
+        self.assertEqual(self.analytic_line_model.search_count([]), lines_before)
+
     @freeze_time("2025-04-02 12:00:00")
     def test_get_default_start_time_now(self):
         """Test the default start time calculation."""
@@ -292,6 +308,27 @@ class TestAccountAnalyticLine(BaseCommon):
             default_date=date(2025, 4, 5)
         )._get_default_start_time()
         self.assertEqual(default_start_time, datetime(2025, 4, 5, 12, 0, 0))
+
+    @freeze_time("2025-04-02 12:00:00")
+    def test_create_employee_without_working_hours(self):
+        """Without working hours and earlier entries on the day, a new
+        entry starts now."""
+        employee = self.env["hr.employee"].create(
+            {
+                "name": "Flexible Employee",
+                "resource_calendar_id": False,
+                "tz": "Europe/Brussels",
+            }
+        )
+        line = self.analytic_line_model.create(
+            {
+                "name": "Test Line",
+                "date": date(2025, 4, 2),
+                "project_id": self.project.id,
+                "employee_id": employee.id,
+            }
+        )
+        self.assertEqual(line.date_time, datetime(2025, 4, 2, 12, 0, 0))
 
     @freeze_time("2024-10-16 22:40:00")
     def test_create_with_date_after_local_midnight(self):
@@ -401,6 +438,32 @@ class TestAccountAnalyticLine(BaseCommon):
         self.assertEqual(analytic_line.date, date(2025, 4, 2))
         self.assertEqual(analytic_line.date_time, datetime(2025, 4, 2, 15, 0, 0))
         self.assertEqual(analytic_line.date_time_end, datetime(2025, 4, 2, 17, 0, 0))
+        self.assertEqual(analytic_line.unit_amount, 2)
+
+    @freeze_time("2025-04-05 12:00:00")
+    def test_create_end_time_only(self):
+        """With only an end time, the entry starts after the previous entry
+        of the end time's day."""
+        self.analytic_line_model.create(
+            {
+                "name": "Previous Line",
+                "employee_id": self.employee.id,
+                "date_time": datetime(2025, 4, 2, 12, 0, 0),
+                "date_time_end": datetime(2025, 4, 2, 13, 0, 0),
+                "product_uom_id": self.uom_hour.id,
+            }
+        )
+        analytic_line = self.analytic_line_model.create(
+            {
+                "name": "Test Line",
+                "employee_id": self.employee.id,
+                "date_time_end": datetime(2025, 4, 2, 15, 0, 0),
+                "product_uom_id": self.uom_hour.id,
+            }
+        )
+        self.assertEqual(analytic_line.date, date(2025, 4, 2))
+        self.assertEqual(analytic_line.date_time, datetime(2025, 4, 2, 13, 0, 0))
+        self.assertEqual(analytic_line.date_time_end, datetime(2025, 4, 2, 15, 0, 0))
         self.assertEqual(analytic_line.unit_amount, 2)
 
     def test_create_with_default_date_time(self):
