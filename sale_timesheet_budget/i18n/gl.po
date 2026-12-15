@@ -6,110 +6,131 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-16 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__amount
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_budget.view_project_project_budget_tree
+#, fuzzy
 msgid "Amount"
-msgstr ""
+msgstr "Importe"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project__budget_amount
+#, fuzzy
 msgid "Budget Amount"
-msgstr ""
+msgstr "Importe do orzamento"
 
 #. module: sale_timesheet_budget
 #. odoo-python
 #: code:addons/sale_timesheet_budget/models/project_project.py:0
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project__budget_ids
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_budget.project_project_view_form
+#, fuzzy
 msgid "Budgets"
-msgstr ""
+msgstr "Orzamentos"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__name
+#, fuzzy
 msgid "Concept"
-msgstr ""
+msgstr "Concepto"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__date
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__price_unit
+#, fuzzy
 msgid "Product Price"
-msgstr ""
+msgstr "Prezo do produto"
 
 #. module: sale_timesheet_budget
 #: model:ir.model,name:sale_timesheet_budget.model_project_project
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__project_id
+#, fuzzy
 msgid "Project"
-msgstr ""
+msgstr "Proxecto"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__analytic_account_id
+#, fuzzy
 msgid "Project Account"
-msgstr ""
+msgstr "Conta do proxecto"
 
 #. module: sale_timesheet_budget
 #: model:ir.actions.act_window,name:sale_timesheet_budget.action_project_project_budget
+#, fuzzy
 msgid "Project Budgets"
-msgstr ""
+msgstr "Orzamentos de proxectos"
 
 #. module: sale_timesheet_budget
 #: model:ir.model,name:sale_timesheet_budget.model_project_project_budget
+#, fuzzy
 msgid "Project Project Budget"
-msgstr ""
+msgstr "Proxecto Orzamento do proxecto"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__quantity
+#, fuzzy
 msgid "Quantity"
-msgstr ""
+msgstr "Cantidade"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__sale_order_id
+#, fuzzy
 msgid "Sale Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_timesheet_budget
 #: model:ir.model.fields,field_description:sale_timesheet_budget.field_project_project_budget__sale_order_id_domain
+#, fuzzy
 msgid "Sale Order Id Domain"
-msgstr ""
+msgstr "Dominio do ID do pedido de venda"
