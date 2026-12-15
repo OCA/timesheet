@@ -6,16 +6,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-16 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model.fields,help:sale_timesheet_rounded.field_project_project__timesheet_rounding_unit
+#, fuzzy
 msgid ""
 "1.0 = hour\n"
 "            0.25 = 15 min\n"
@@ -23,109 +26,140 @@ msgid ""
 "            0.017 ~= 1 min\n"
 "            "
 msgstr ""
+"1.0 = hora\n"
+"            0.25 = 15 min\n"
+"            0.084 ~= 5 min\n"
+"            0.017 ~= 1 min\n"
+"            "
 
 #. module: sale_timesheet_rounded
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_rounded.account_analytic_line_kanban_inherit
+#, fuzzy
 msgid ""
 "<br/>\n"
 "                <strong>Rounded: </strong>"
 msgstr ""
+"<br/>\n"
+"                <strong>Redondeo: </strong>"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model,name:sale_timesheet_rounded.model_account_analytic_line
+#, fuzzy
 msgid "Analytic Line"
-msgstr ""
+msgstr "Liña analítica"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model.fields.selection,name:sale_timesheet_rounded.selection__project_project__timesheet_rounding_method__half-up
+#, fuzzy
 msgid "Closest"
-msgstr ""
+msgstr "Máis próximo"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model.fields.selection,name:sale_timesheet_rounded.selection__project_project__timesheet_rounding_method__down
+#, fuzzy
 msgid "Down"
-msgstr ""
+msgstr "Abaixo"
 
 #. module: sale_timesheet_rounded
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_rounded.hr_timesheet_view_task_form2_inherited_inherit
+#, fuzzy
 msgid "Duration (rounded)"
-msgstr ""
+msgstr "Duración (redondeada)"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model.fields,help:sale_timesheet_rounded.field_project_project__timesheet_rounding_method
+#, fuzzy
 msgid ""
 "If you activate the rounding of timesheet lines, only new entries will be "
 "rounded (i.e. existing lines will not be rounded automatically)."
 msgstr ""
+"Se activa o redondeo das liñas da folla de horas, só se redondearán as novas "
+"entradas (é dicir, as liñas existentes non se redondearán automaticamente)."
 
 #. module: sale_timesheet_rounded
 #: model:ir.model,name:sale_timesheet_rounded.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model.fields.selection,name:sale_timesheet_rounded.selection__project_project__timesheet_rounding_method__no
+#, fuzzy
 msgid "No rounding"
-msgstr ""
+msgstr "Sen redondeo"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model,name:sale_timesheet_rounded.model_project_project
+#, fuzzy
 msgid "Project"
-msgstr ""
+msgstr "Proxecto"
 
 #. module: sale_timesheet_rounded
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_rounded.view_account_analytic_line_form_inherit
+#, fuzzy
 msgid "Quantity Rounded"
-msgstr ""
+msgstr "Cantidade redondeada"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model.fields,field_description:sale_timesheet_rounded.field_account_analytic_line__unit_amount_rounded
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_rounded.account_analytic_line_tree_inherit
+#, fuzzy
 msgid "Quantity rounded"
-msgstr ""
+msgstr "Cantidade redondeada"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model.fields,field_description:sale_timesheet_rounded.field_project_project__timesheet_rounding_unit
+#, fuzzy
 msgid "Rounding Unit"
-msgstr ""
+msgstr "Unidade de redondeo"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model.fields,field_description:sale_timesheet_rounded.field_project_project__timesheet_rounding_method
+#, fuzzy
 msgid "Rounding method"
-msgstr ""
+msgstr "Método de redondeo"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model,name:sale_timesheet_rounded.model_sale_advance_payment_inv
+#, fuzzy
 msgid "Sales Advance Payment Invoice"
-msgstr ""
+msgstr "Pagamento anticipado para factura de vendas"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model,name:sale_timesheet_rounded.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_timesheet_rounded
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_rounded.project_project_form_inherit
+#, fuzzy
 msgid "Time rounding"
-msgstr ""
+msgstr "Redondeo de tempo"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model.fields,field_description:sale_timesheet_rounded.field_project_project__timesheet_rounding_factor
+#, fuzzy
 msgid "Timesheet rounding factor in percentage"
-msgstr ""
+msgstr "Factor de redondeo da folla de horas en porcentaxe"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model.constraint,message:sale_timesheet_rounded.constraint_project_project_check_timesheet_rounding_factor
+#, fuzzy
 msgid ""
 "Timesheet rounding factor should stay between 0 and 500, endpoints included."
 msgstr ""
+"O factor de redondeo da folla de horas debe estar entre 0 e 500, incluídos "
+"os puntos finais."
 
 #. module: sale_timesheet_rounded
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_rounded.account_analytic_line_tree_inherit
+#, fuzzy
 msgid "Total quantity rounded"
-msgstr ""
+msgstr "Cantidade total redondeada"
 
 #. module: sale_timesheet_rounded
 #: model:ir.model.fields.selection,name:sale_timesheet_rounded.selection__project_project__timesheet_rounding_method__up
+#, fuzzy
 msgid "Up"
-msgstr ""
+msgstr "Arriba"
