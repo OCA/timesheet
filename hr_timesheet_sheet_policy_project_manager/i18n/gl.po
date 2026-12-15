@@ -6,65 +6,79 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-16 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: hr_timesheet_sheet_policy_project_manager
 #: model:ir.model,name:hr_timesheet_sheet_policy_project_manager.model_account_analytic_line
+#, fuzzy
 msgid "Analytic Line"
-msgstr ""
+msgstr "Liña analítica"
 
 #. module: hr_timesheet_sheet_policy_project_manager
 #: model:ir.model.fields.selection,name:hr_timesheet_sheet_policy_project_manager.selection__res_company__timesheet_sheet_review_policy__project_manager
+#, fuzzy
 msgid "By Project Manager"
-msgstr ""
+msgstr "Por responsable de proxecto"
 
 #. module: hr_timesheet_sheet_policy_project_manager
 #: model:ir.model,name:hr_timesheet_sheet_policy_project_manager.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: hr_timesheet_sheet_policy_project_manager
 #: model:ir.model.fields,help:hr_timesheet_sheet_policy_project_manager.field_res_company__timesheet_sheet_review_policy
+#, fuzzy
 msgid "How Timesheet Sheets review is performed."
-msgstr ""
+msgstr "Como se realiza a revisión das follas de horas."
 
 #. module: hr_timesheet_sheet_policy_project_manager
 #. odoo-python
 #: code:addons/hr_timesheet_sheet_policy_project_manager/models/hr_timesheet_sheet.py:0
+#, fuzzy
 msgid "Only a Project Manager can review the sheet."
-msgstr ""
+msgstr "Só un responsable de proxecto pode revisar a folla."
 
 #. module: hr_timesheet_sheet_policy_project_manager
 #: model:ir.model.fields,field_description:hr_timesheet_sheet_policy_project_manager.field_hr_timesheet_sheet__project_id
 #: model_terms:ir.ui.view,arch_db:hr_timesheet_sheet_policy_project_manager.view_hr_timesheet_sheet_filter
+#, fuzzy
 msgid "Project"
-msgstr ""
+msgstr "Proxecto"
 
 #. module: hr_timesheet_sheet_policy_project_manager
 #. odoo-python
 #: code:addons/hr_timesheet_sheet_policy_project_manager/models/hr_timesheet_sheet.py:0
+#, fuzzy
 msgid "Review policy \"By Project Manager\" requires Project to be set"
 msgstr ""
+"A política de revisión \"Por responsable de proxecto\" require que se "
+"configure no proxecto"
 
 #. module: hr_timesheet_sheet_policy_project_manager
 #. odoo-python
 #: code:addons/hr_timesheet_sheet_policy_project_manager/models/hr_timesheet_sheet.py:0
+#, fuzzy
 msgid ""
 "The Company in the Timesheet Sheet and in the Project must be the same."
-msgstr ""
+msgstr "A empresa da folla de horas e a do proxecto deben ser a mesma."
 
 #. module: hr_timesheet_sheet_policy_project_manager
 #: model:ir.model,name:hr_timesheet_sheet_policy_project_manager.model_hr_timesheet_sheet
+#, fuzzy
 msgid "Timesheet Sheet"
-msgstr ""
+msgstr "Folla de horas"
 
 #. module: hr_timesheet_sheet_policy_project_manager
 #: model:ir.model.fields,field_description:hr_timesheet_sheet_policy_project_manager.field_res_company__timesheet_sheet_review_policy
+#, fuzzy
 msgid "Timesheet Sheet Review Policy"
-msgstr ""
+msgstr "Política de revisión da folla de horas"
