@@ -6,80 +6,96 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-16 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_timesheet_timeline
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_timeline.view_order_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\">Planning</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Planificación</span>"
 
 #. module: sale_timesheet_timeline
 #: model:ir.model.fields,field_description:sale_timesheet_timeline.field_sale_order__any_service_line
+#, fuzzy
 msgid "Any Service Line"
-msgstr ""
+msgstr "Calquera liña de servizo"
 
 #. module: sale_timesheet_timeline
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_timeline.sale_order_portal_content
+#, fuzzy
 msgid "Assignees"
-msgstr ""
+msgstr "Persoas asignadas"
 
 #. module: sale_timesheet_timeline
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_timeline.sale_order_portal_content
+#, fuzzy
 msgid "End"
-msgstr ""
+msgstr "Fin"
 
 #. module: sale_timesheet_timeline
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_timeline.sale_order_portal_content
+#, fuzzy
 msgid "Planning"
-msgstr ""
+msgstr "Planificación"
 
 #. module: sale_timesheet_timeline
 #: model:ir.model,name:sale_timesheet_timeline.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_timesheet_timeline
 #: model:ir.model,name:sale_timesheet_timeline.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_timesheet_timeline
 #: model:ir.actions.act_window,name:sale_timesheet_timeline.action_sale_order_line_timeline
+#, fuzzy
 msgid "Sales Tasks Planning"
-msgstr ""
+msgstr "Planificación de tarefas de vendas"
 
 #. module: sale_timesheet_timeline
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_timeline.sale_order_portal_content
+#, fuzzy
 msgid "Start"
-msgstr ""
+msgstr "Iniciar"
 
 #. module: sale_timesheet_timeline
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_timeline.sale_order_portal_content
+#, fuzzy
 msgid "Task"
-msgstr ""
+msgstr "Tarefa"
 
 #. module: sale_timesheet_timeline
 #: model:ir.model.fields,field_description:sale_timesheet_timeline.field_sale_order_line__task_user_ids
+#, fuzzy
 msgid "Task Assignees"
-msgstr ""
+msgstr "Asignados á tarefa"
 
 #. module: sale_timesheet_timeline
 #: model:ir.model.fields,field_description:sale_timesheet_timeline.field_sale_order_line__task_date_end
+#, fuzzy
 msgid "Task End"
-msgstr ""
+msgstr "Fin de tarefa"
 
 #. module: sale_timesheet_timeline
 #: model:ir.model.fields,field_description:sale_timesheet_timeline.field_sale_order_line__task_date_start
+#, fuzzy
 msgid "Task Start"
-msgstr ""
+msgstr "Comezo de tarefa"
 
 #. module: sale_timesheet_timeline
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_timeline.view_sale_order_line_timeline
+#, fuzzy
 msgid "User"
-msgstr ""
+msgstr "Usuario"
