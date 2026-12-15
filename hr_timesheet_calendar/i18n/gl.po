@@ -6,72 +6,87 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:48+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: hr_timesheet_calendar
 #: model:ir.model.fields.selection,name:hr_timesheet_calendar.selection__res_config_settings__timesheet_alignment__no-gap
+#, fuzzy
 msgid "Align to previous entry"
-msgstr ""
+msgstr "Aliñar coa entrada anterior"
 
 #. module: hr_timesheet_calendar
 #: model:ir.model,name:hr_timesheet_calendar.model_account_analytic_line
+#, fuzzy
 msgid "Analytic Line"
-msgstr ""
+msgstr "Liña analítica"
 
 #. module: hr_timesheet_calendar
 #: model:ir.model.fields,help:hr_timesheet_calendar.field_res_config_settings__timesheet_alignment
+#, fuzzy
 msgid "Choose the alignment of new timesheet entries without start time."
 msgstr ""
+"Escolla o aliñamento das novas entradas da folla de horas sen hora de inicio."
 
 #. module: hr_timesheet_calendar
 #: model:ir.model,name:hr_timesheet_calendar.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: hr_timesheet_calendar
 #. odoo-javascript
 #: code:addons/hr_timesheet_calendar/static/src/views/timesheet_calendar/common/timesheet_calendar_common_popover.xml:0
+#, fuzzy
 msgid "Duplicate"
-msgstr ""
+msgstr "Duplicar"
 
 #. module: hr_timesheet_calendar
 #. odoo-javascript
 #: code:addons/hr_timesheet_calendar/static/src/views/timesheet_calendar/timesheet_calendar_controller.esm.js:0
+#, fuzzy
 msgid "New Timesheet Entry"
-msgstr ""
+msgstr "Nova entrada da folla de horas"
 
 #. module: hr_timesheet_calendar
 #: model:ir.model.fields.selection,name:hr_timesheet_calendar.selection__res_config_settings__timesheet_alignment__now
+#, fuzzy
 msgid "Set Start Date to Now"
-msgstr ""
+msgstr "Establecer a data de inicio en agora"
 
 #. module: hr_timesheet_calendar
 #: model:ir.model.fields,field_description:hr_timesheet_calendar.field_account_analytic_line__date_time
+#, fuzzy
 msgid "Start Time"
-msgstr ""
+msgstr "Data e hora"
 
 #. module: hr_timesheet_calendar
 #: model_terms:ir.ui.view,arch_db:hr_timesheet_calendar.res_config_settings_view_form
+#, fuzzy
 msgid "Start the next entry now or without a gap to the previous one."
-msgstr ""
+msgstr "Inicie a seguinte entrada agora ou sen oco coa anterior."
 
 #. module: hr_timesheet_calendar
 #: model_terms:ir.ui.view,arch_db:hr_timesheet_calendar.res_config_settings_view_form
+#, fuzzy
 msgid "Time Connecting"
-msgstr ""
+msgstr "Conexión de tempo"
 
 #. module: hr_timesheet_calendar
 #: model:ir.model.fields,field_description:hr_timesheet_calendar.field_res_config_settings__timesheet_alignment
+#, fuzzy
 msgid "Timesheet Alignment"
-msgstr ""
+msgstr "Aliñamento da folla de horas"
 
 #. module: hr_timesheet_calendar
 #: model_terms:ir.ui.view,arch_db:hr_timesheet_calendar.hr_timesheet_line_calendar
+#, fuzzy
 msgid "Timesheets"
-msgstr ""
+msgstr "Follas de horas"
