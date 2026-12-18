@@ -68,9 +68,9 @@ class AccountAnalyticLine(models.Model):
         hour_uom = self.env.ref("uom.product_uom_hour")
         for record in self.filtered(lambda x: x.date_time and x.date_time_end):
             if record.product_uom_id == hour_uom:
-                record.unit_amount = (
-                    record.date_time_end - record.date_time
-                ).seconds / 3600
+                record.unit_amount = record._duration(
+                    record.date_time, record.date_time_end
+                )
 
     @api.model
     def _eval_date(self, vals):

@@ -289,6 +289,14 @@ class TestProjectTimesheetTimeControl(TestProjectTimesheetTimeControlBase):
         line.date_time_end = datetime(2020, 8, 1, 15, 0, 0)
         self.assertFalse(float_compare(line.unit_amount, 5.0, precision_digits=2))
 
+    def test_unit_amount_multi_day(self):
+        line = self.line.sudo().copy(
+            {"task_id": False, "project_id": self.project.id, "name": "No task here"}
+        )
+        line.date_time = datetime(2020, 8, 1, 10, 0, 0)
+        line.date_time_end = datetime(2020, 8, 2, 12, 0, 0)
+        self.assertAlmostEqual(line.unit_amount, 26.0)
+
     @users("test-user")
     def test_non_timesheet_analytic_line(self):
         line = self.env["account.analytic.line"].create(
