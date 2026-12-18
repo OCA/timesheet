@@ -122,6 +122,7 @@
                                     class="o_hr_timesheet_matrix"
                                     field_x_axis="value_x"
                                     field_y_axis="value_y"
+                                    field_y_axis_link="task_id"
                                     field_value="unit_amount"
                                     x_axis_clickable="0"
                                     y_axis_clickable="1"

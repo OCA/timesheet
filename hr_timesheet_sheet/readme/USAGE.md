@@ -5,3 +5,6 @@ Details tab updated.
 In case you modify the unit amount of both tabs, the Details tab will
 prevail. If you modify the Summary tab, and you need to do a change in
 the Details tab, please save before.
+
+In the Summary tab, click the name of a line linked to a task to open
+the task.
