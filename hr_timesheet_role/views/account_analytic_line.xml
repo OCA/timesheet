@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--
+        Copyright 2018 Brainbean Apps (https://brainbeanapps.com)
+        License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+    -->
+
+    <!--
+        The portal views of project sharing are derived from the following ones, and
+        portal users can not read roles: that's why the role is for internal users only.
+    -->
+    <record id="account_analytic_line_tree" model="ir.ui.view">
+        <field name="name">account.analytic.line.list</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree" />
+        <field name="arch" type="xml">
+            <field name="project_id" position="after">
+                <field
+                    name="role_id"
+                    required="is_role_required"
+                    readonly="readonly_timesheet"
+                    groups="base.group_user"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="account_analytic_line_form" model="ir.ui.view">
+        <field name="name">account.analytic.line.form</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_form" />
+        <field name="arch" type="xml">
+            <field name="project_id" position="after">
+                <field
+                    name="role_id"
+                    required="is_role_required"
+                    readonly="readonly_timesheet"
+                    groups="base.group_user"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="account_analytic_line_search" model="ir.ui.view">
+        <field name="name">account.analytic.line.search</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_search" />
+        <field name="arch" type="xml">
+            <field name="project_id" position="after">
+                <field name="role_id" />
+            </field>
+            <xpath expr="//filter[@name='groupby_project']" position="after">
+                <filter
+                    string="Role"
+                    name="groupby_role"
+                    domain="[]"
+                    context="{'group_by':'role_id'}"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_analytic_line_kanban" model="ir.ui.view">
+        <field name="name">account.analytic.line.kanban</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.view_kanban_account_analytic_line" />
+        <field name="arch" type="xml">
+            <xpath expr="//span[@name='task_id_wrapper']" position="before">
+                <span
+                    t-if="record.role_id.raw_value"
+                    groups="base.group_user"
+                    class="text-muted text-truncate"
+                    t-att-title="record.role_id.value"
+                >
+                    <field name="role_id" />
+                </span>
+            </xpath>
+        </field>
+    </record>
+</odoo>

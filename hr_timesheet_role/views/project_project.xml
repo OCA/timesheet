@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Copyright 2018-2019 Brainbean Apps (https://brainbeanapps.com)
+    License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+-->
+<odoo>
+    <record id="project_project_view_form_simplified" model="ir.ui.view">
+        <field name="name">project.project.view.form.simplified.timetracker</field>
+        <field name="model">project.project</field>
+        <field
+            name="inherit_id"
+            ref="hr_timesheet.project_project_view_form_simplified_inherit_timesheet"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//setting[field[@name='allow_timesheets']]" position="after">
+                <setting
+                    string="Require role in Timesheets"
+                    invisible="not allow_timesheets"
+                >
+                    <field name="is_timesheet_role_required" />
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="edit_project" model="ir.ui.view">
+        <field name="name">project.project.form</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="hr_timesheet.project_invoice_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='timesheet_settings']" position="after">
+                <setting
+                    class="col-lg-12"
+                    id="timesheet_role_settings"
+                    string="Require role in Timesheets"
+                    invisible="not allow_timesheets"
+                >
+                    <field name="is_timesheet_role_required" />
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
