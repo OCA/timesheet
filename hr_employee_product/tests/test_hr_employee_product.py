@@ -5,20 +5,20 @@ from odoo.tests import common
 
 
 class TestHrEmployeeProduct(common.TransactionCase):
-    def setUp(self):
-        super().setUp()
-        self.res_users_model = self.env["res.users"].with_context(
-            tracking_disable=True, no_reset_password=True
-        )
-        self.grp_user = self.env.ref("base.group_user")
-        self.grp_hr_manager = self.env.ref("hr.group_hr_manager")
-        self.company = self.env.ref("base.main_company")
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
+        cls.res_users_model = cls.env["res.users"].with_context(no_reset_password=True)
+        cls.grp_user = cls.env.ref("base.group_user")
+        cls.grp_hr_manager = cls.env.ref("hr.group_hr_manager")
+        cls.company = cls.env.ref("base.main_company")
 
-        self.user1 = self._create_user("user1", [self.grp_user], self.company)
-        self.user2 = self._create_user("user2", [self.grp_hr_manager], self.company)
+        cls.user1 = cls._create_user("user1", [cls.grp_user], cls.company)
+        cls.user2 = cls._create_user("user2", [cls.grp_hr_manager], cls.company)
 
-        self.Product = self.env["product.product"]
-        self.product_1 = self.Product.create(
+        cls.Product = cls.env["product.product"]
+        cls.product_1 = cls.Product.create(
             {
                 "name": "Marc",
                 "type": "service",
@@ -29,10 +29,11 @@ class TestHrEmployeeProduct(common.TransactionCase):
             }
         )
 
-    def _create_user(self, login, groups, company, context=None):
+    @classmethod
+    def _create_user(cls, login, groups, company, context=None):
         """Create a user."""
         group_ids = [group.id for group in groups]
-        user = self.res_users_model.create(
+        user = cls.res_users_model.create(
             {
                 "name": "Test User",
                 "login": login,
@@ -40,7 +41,7 @@ class TestHrEmployeeProduct(common.TransactionCase):
                 "email": "test@yourcompany.com",
                 "company_id": company.id,
                 "company_ids": [(4, company.id)],
-                "groups_id": [(6, 0, group_ids)],
+                "group_ids": [(6, 0, group_ids)],
             }
         )
 
@@ -59,3 +60,5 @@ class TestHrEmployeeProduct(common.TransactionCase):
             len(product_list2),
             "User1 shouldhave less products in the list",
         )
+        self.assertNotIn("Marc", product_list1)
+        self.assertIn("Marc", product_list2)

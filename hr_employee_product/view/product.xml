@@ -8,8 +8,14 @@
         <field name="inherit_id" ref="product.product_template_form_view" />
         <field name="arch" type="xml">
             <div name="options" position="inside">
-                <field name="is_employee" groups="hr.group_hr_manager" />
-                <label for="is_employee" groups="hr.group_hr_manager" />
+                <span
+                    name="is_employee_option"
+                    class="d-inline-flex"
+                    groups="hr.group_hr_manager"
+                >
+                    <field name="is_employee" />
+                    <label for="is_employee" />
+                </span>
             </div>
         </field>
     </record>
