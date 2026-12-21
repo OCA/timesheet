@@ -1,12 +1,8 @@
 # Copyright 2018-2019 Brainbean Apps (https://brainbeanapps.com)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-import logging
-
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
-
-_logger = logging.getLogger(__name__)
 
 
 class AccountAnalyticLine(models.Model):
@@ -16,7 +12,12 @@ class AccountAnalyticLine(models.Model):
         comodel_name="project.role",
         string="Role",
         required=False,
-        domain=lambda self: self._domain_role_id(),
+        domain="[('id', 'in', available_role_ids)]",
+    )
+    available_role_ids = fields.Many2many(
+        comodel_name="project.role",
+        compute="_compute_available_role_ids",
+        export_string_translation=False,
     )
     is_role_required = fields.Boolean(
         related="project_id.is_timesheet_role_required",
@@ -30,22 +31,34 @@ class AccountAnalyticLine(models.Model):
         for line in self:
             if line.limit_role_to_assignments and not line._is_role_valid():
                 raise ValidationError(
-                    _("%s can not act as %s on %s project")
-                    % (
-                        line.employee_id.name,
-                        line.role_id.name or _("unassigned"),
-                        line.project_id.name,
+                    self.env._(
+                        "%(employee)s can not act as %(role)s on %(project)s project",
+                        employee=line.employee_id.name,
+                        role=line.role_id.name or self.env._("unassigned"),
+                        project=line.project_id.name,
                     )
                 )
+
+    @api.depends("project_id", "employee_id")
+    def _compute_available_role_ids(self):
+        ProjectRole = self.env["project.role"]
+        for (project, employee), lines in self.grouped(
+            lambda line: (line.project_id, line.employee_id)
+        ).items():
+            user = employee.user_id or self.env["res.users"].browse(
+                self._default_user()
+            )
+            if project:
+                roles = ProjectRole.get_available_roles(user, project)
+            else:
+                roles = ProjectRole.search(
+                    [("company_id", "in", [False, user.company_id.id])]
+                )
+            lines.available_role_ids = roles
 
     @api.onchange("project_id", "employee_id")
     def _onchange_project_or_employee(self):
         self._validate_role()
-        return {
-            "domain": {
-                "role_id": self._domain_role_id(),
-            },
-        }
 
     def _validate_role(self):
         for line in self:
@@ -73,20 +86,3 @@ class AccountAnalyticLine(models.Model):
             user_id, self.project_id
         )
         return self.role_id in role_ids
-
-    def _domain_role_id(self):
-        user_id = self.employee_id.user_id or self.env["res.users"].browse(
-            self._default_user()
-        )
-
-        if not self.project_id:
-            role_ids = self.env["project.role"].search(
-                [
-                    ("company_id", "in", [False, user_id.company_id.id]),
-                ]
-            )
-        else:
-            role_ids = self.env["project.role"].get_available_roles(
-                user_id, self.project_id
-            )
-        return [("id", "in", role_ids.ids)]

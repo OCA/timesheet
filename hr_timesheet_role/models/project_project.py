@@ -19,13 +19,10 @@ class ProjectProject(models.Model):
         )
         return company.is_timesheet_role_required
 
-    @api.model
-    def create(self, values):
-        company = None
-        if "company_id" in values:
-            company = self.env["res.company"].browse(values["company_id"])
-
-        if company and "is_timesheet_role_required" not in values:
-            values["is_timesheet_role_required"] = company.is_timesheet_role_required
-
-        return super().create(values)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get("company_id") and "is_timesheet_role_required" not in vals:
+                company = self.env["res.company"].browse(vals["company_id"])
+                vals["is_timesheet_role_required"] = company.is_timesheet_role_required
+        return super().create(vals_list)

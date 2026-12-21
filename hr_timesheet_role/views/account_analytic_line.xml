@@ -5,17 +5,21 @@
         License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
     -->
 
+    <!--
+        The portal views of project sharing are derived from the following ones, and
+        portal users can not read roles: that's why the role is for internal users only.
+    -->
     <record id="account_analytic_line_tree" model="ir.ui.view">
-        <field name="name">account.analytic.line.tree</field>
+        <field name="name">account.analytic.line.list</field>
         <field name="model">account.analytic.line</field>
         <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree" />
         <field name="arch" type="xml">
             <field name="project_id" position="after">
-                <field name="is_role_required" invisible="1" />
-                <field name="limit_role_to_assignments" invisible="1" />
                 <field
                     name="role_id"
-                    attrs="{'required': [('is_role_required', '=', True)]}"
+                    required="is_role_required"
+                    readonly="readonly_timesheet"
+                    groups="base.group_user"
                 />
             </field>
         </field>
@@ -27,11 +31,11 @@
         <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_form" />
         <field name="arch" type="xml">
             <field name="project_id" position="after">
-                <field name="is_role_required" invisible="1" />
-                <field name="limit_role_to_assignments" invisible="1" />
                 <field
                     name="role_id"
-                    attrs="{'required': [('is_role_required', '=', True)]}"
+                    required="is_role_required"
+                    readonly="readonly_timesheet"
+                    groups="base.group_user"
                 />
             </field>
         </field>
@@ -61,15 +65,15 @@
         <field name="model">account.analytic.line</field>
         <field name="inherit_id" ref="hr_timesheet.view_kanban_account_analytic_line" />
         <field name="arch" type="xml">
-            <xpath expr="//kanban/field[@name='project_id']" position="after">
-                <field name="role_id" />
-            </xpath>
-            <xpath expr="//t[@t-esc='record.project_id.value']/../.." position="after">
-                <div class="text-muted">
-                    <span>
-                        <t t-esc="record.role_id.value" />
-                    </span>
-                </div>
+            <xpath expr="//span[@name='task_id_wrapper']" position="before">
+                <span
+                    t-if="record.role_id.raw_value"
+                    groups="base.group_user"
+                    class="text-muted text-truncate"
+                    t-att-title="record.role_id.value"
+                >
+                    <field name="role_id" />
+                </span>
             </xpath>
         </field>
     </record>

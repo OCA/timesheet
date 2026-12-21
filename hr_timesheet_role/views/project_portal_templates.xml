@@ -11,14 +11,14 @@
         name="Portal Timesheet Table"
     >
         <xpath
-            expr="(//th)[count(//div[@t-if='task.timesheet_ids']//td/t[@t-esc='timesheet.employee_id.name']/../preceding-sibling::*)+1]"
+            expr="(//th)[count(//td[t[@t-esc='timesheet.employee_id.name']]/preceding-sibling::*)+1]"
             position="after"
         >
             <th>Role</th>
         </xpath>
-        <xpath expr="//td/t[@t-esc='timesheet.employee_id.name']/.." position="after">
+        <xpath expr="//td[t[@t-esc='timesheet.employee_id.name']]" position="after">
             <td>
-                <t t-esc="timesheet.role_id.name" />
+                <t t-out="timesheet.role_id.name" />
             </td>
         </xpath>
     </template>

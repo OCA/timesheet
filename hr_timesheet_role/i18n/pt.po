@@ -19,7 +19,7 @@ msgstr ""
 #. module: hr_timesheet_role
 #: code:addons/hr_timesheet_role/models/account_analytic_line.py:0
 #, python-format
-msgid "%s can not act as %s on %s project"
+msgid "%(employee)s can not act as %(role)s on %(project)s project"
 msgstr ""
 
 #. module: hr_timesheet_role

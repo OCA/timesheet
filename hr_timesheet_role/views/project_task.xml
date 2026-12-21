@@ -11,14 +11,13 @@
         <field name="inherit_id" ref="hr_timesheet.view_task_form2_inherited" />
         <field name="arch" type="xml">
             <xpath
-                expr="//field[@name='timesheet_ids']/tree/field[@name='employee_id']"
+                expr="//field[@name='timesheet_ids']/list/field[@name='employee_id']"
                 position="after"
             >
-                <field name="is_role_required" invisible="1" />
-                <field name="limit_role_to_assignments" invisible="1" />
                 <field
                     name="role_id"
-                    attrs="{'required': [('is_role_required', '=', True)]}"
+                    required="is_role_required"
+                    readonly="readonly_timesheet"
                 />
             </xpath>
         </field>

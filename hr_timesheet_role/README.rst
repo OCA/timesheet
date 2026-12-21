@@ -37,8 +37,8 @@ the project.
 
 Features:
 
-   -  Option to require role selection on timesheet entry
-   -  Option to restrict selection of roles to current assignments only
+-  Option to require role selection on timesheet entry
+-  Option to restrict selection of roles to current assignments only
 
 **Table of contents**
 

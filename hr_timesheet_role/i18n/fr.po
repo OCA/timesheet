@@ -19,8 +19,8 @@ msgstr ""
 #. module: hr_timesheet_role
 #: code:addons/hr_timesheet_role/models/account_analytic_line.py:0
 #, python-format
-msgid "%s can not act as %s on %s project"
-msgstr "%s ne peut pas agir en tant que \"%s\" sur le projet %s"
+msgid "%(employee)s can not act as %(role)s on %(project)s project"
+msgstr "%(employee)s ne peut pas agir en tant que \"%(role)s\" sur le projet %(project)s"
 
 #. module: hr_timesheet_role
 #: model_terms:ir.ui.view,arch_db:hr_timesheet_role.res_config_settings_view_form
