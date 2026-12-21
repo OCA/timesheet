@@ -4,7 +4,6 @@
     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 -->
 <odoo>
-
     <record id="project_project_view_form_simplified" model="ir.ui.view">
         <field name="name">project.project.view.form.simplified.timetracker</field>
         <field name="model">project.project</field>
@@ -39,5 +38,4 @@
             </xpath>
         </field>
     </record>
-
 </odoo>
