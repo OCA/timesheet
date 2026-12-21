@@ -6,7 +6,7 @@ from odoo.tests import common
 
 class TestHrEmployeeProduct(common.TransactionCase):
     def setUp(self):
-        super(TestHrEmployeeProduct, self).setUp()
+        super().setUp()
         self.res_users_model = self.env["res.users"].with_context(
             tracking_disable=True, no_reset_password=True
         )
@@ -57,5 +57,5 @@ class TestHrEmployeeProduct(common.TransactionCase):
         self.assertLess(
             len(product_list1),
             len(product_list2),
-            "User1 should" "have less products in the list",
+            "User1 shouldhave less products in the list",
         )
