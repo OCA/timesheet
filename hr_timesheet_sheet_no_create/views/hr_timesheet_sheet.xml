@@ -7,34 +7,34 @@
         <field name="inherit_id" ref="hr_timesheet_sheet.hr_timesheet_sheet_form" />
         <field name="arch" type="xml">
             <xpath
-                expr="//field[@name='timesheet_ids']/tree//field[@name='project_id']"
+                expr="//field[@name='timesheet_ids']/list//field[@name='project_id']"
                 position="attributes"
             >
-                <attribute name="options">{'no_create': True}</attribute>
+                <attribute name="options">{'no_create': true}</attribute>
             </xpath>
             <xpath
-                expr="//field[@name='timesheet_ids']/tree//field[@name='task_id']"
+                expr="//field[@name='timesheet_ids']/list//field[@name='task_id']"
                 position="attributes"
             >
-                <attribute name="options">{'no_create': True}</attribute>
+                <attribute name="options">{'no_create': true}</attribute>
             </xpath>
             <xpath
                 expr="//field[@name='timesheet_ids']/form//field[@name='project_id']"
                 position="attributes"
             >
-                <attribute name="options">{'no_create': True}</attribute>
+                <attribute name="options">{'no_create': true}</attribute>
             </xpath>
             <xpath
                 expr="//field[@name='timesheet_ids']/form//field[@name='task_id']"
                 position="attributes"
             >
-                <attribute name="options">{'no_create': True}</attribute>
+                <attribute name="options">{'no_create': true}</attribute>
             </xpath>
             <xpath expr="//field[@name='add_line_project_id']" position="attributes">
-                <attribute name="options">{'no_create': True}</attribute>
+                <attribute name="options">{'no_create': true}</attribute>
             </xpath>
             <xpath expr="//field[@name='add_line_task_id']" position="attributes">
-                <attribute name="options">{'no_create': True}</attribute>
+                <attribute name="options">{'no_create': true}</attribute>
             </xpath>
         </field>
     </record>
