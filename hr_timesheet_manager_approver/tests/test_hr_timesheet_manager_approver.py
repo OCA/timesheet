@@ -9,6 +9,8 @@ from odoo.addons.base.tests.common import BaseCommon
 class TestHrTimesheetManagerApprover(BaseCommon):
     """Test that timesheet approvers can manage subordinate timesheets."""
 
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -83,8 +85,9 @@ class TestHrTimesheetManagerApprover(BaseCommon):
                 "unit_amount": 1,
             }
         )
-        record = self.manager_env["account.analytic.line"].browse(timesheet.id)
-        self.assertTrue(record.exists())
+        record = self.manager_env["account.analytic.line"].search(
+            [("id", "=", timesheet.id)]
+        )
         self.assertEqual(record.name, "Test Timesheet")
 
     def test_manager_can_write_subordinate_timesheet(self):

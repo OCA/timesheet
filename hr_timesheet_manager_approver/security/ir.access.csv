@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+timesheet_line_rule_approver_subordinates,account.analytic.line.timesheet.approver.subordinates,account.analytic.line,hr_timesheet.group_hr_timesheet_approver,crud,"[
+                ('project_id', '!=', False),
+                ('employee_id.parent_id.user_id', '=', user.id),
+            ]"

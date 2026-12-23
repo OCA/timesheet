@@ -3,7 +3,7 @@
 
 {
     "name": "Timesheet Manager Approver",
-    "version": "18.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Human Resources",
     "summary": "Allow timesheet approvers to manage subordinate timesheets",
     "license": "LGPL-3",
@@ -12,7 +12,7 @@
     "depends": ["hr_timesheet"],
     "maintainers": ["EmilioPascual", "rafaelbn"],
     "data": [
-        "security/hr_timesheet_manager_approver_security.xml",
+        "security/ir.access.csv",
     ],
     "installable": True,
     "auto_install": False,
