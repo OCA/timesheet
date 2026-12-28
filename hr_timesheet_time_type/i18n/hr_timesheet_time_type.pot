@@ -14,13 +14,29 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: hr_timesheet_time_type
+#: model:ir.model.fields,field_description:hr_timesheet_time_type.field_project_time_type__active
+msgid "Active"
+msgstr ""
+
+#. module: hr_timesheet_time_type
 #: model:ir.model,name:hr_timesheet_time_type.model_account_analytic_line
 msgid "Analytic Line"
 msgstr ""
 
 #. module: hr_timesheet_time_type
+#: model_terms:ir.ui.view,arch_db:hr_timesheet_time_type.project_time_type_view_search
+#: model_terms:ir.ui.view,arch_db:hr_timesheet_time_type.view_project_time_type_form
+msgid "Archived"
+msgstr ""
+
+#. module: hr_timesheet_time_type
 #: model:ir.model.fields,field_description:hr_timesheet_time_type.field_project_time_type__code
 msgid "Code"
+msgstr ""
+
+#. module: hr_timesheet_time_type
+#: model:ir.model.fields,field_description:hr_timesheet_time_type.field_project_time_type__company_id
+msgid "Company"
 msgstr ""
 
 #. module: hr_timesheet_time_type
