@@ -17,14 +17,30 @@ msgstr ""
 "X-Generator: Weblate 4.3.2\n"
 
 #. module: hr_timesheet_time_type
+#: model:ir.model.fields,field_description:hr_timesheet_time_type.field_project_time_type__active
+msgid "Active"
+msgstr ""
+
+#. module: hr_timesheet_time_type
 #: model:ir.model,name:hr_timesheet_time_type.model_account_analytic_line
 msgid "Analytic Line"
 msgstr "Ligne analytique"
 
 #. module: hr_timesheet_time_type
+#: model_terms:ir.ui.view,arch_db:hr_timesheet_time_type.project_time_type_view_search
+#: model_terms:ir.ui.view,arch_db:hr_timesheet_time_type.view_project_time_type_form
+msgid "Archived"
+msgstr ""
+
+#. module: hr_timesheet_time_type
 #: model:ir.model.fields,field_description:hr_timesheet_time_type.field_project_time_type__code
 msgid "Code"
 msgstr "Code"
+
+#. module: hr_timesheet_time_type
+#: model:ir.model.fields,field_description:hr_timesheet_time_type.field_project_time_type__company_id
+msgid "Company"
+msgstr ""
 
 #. module: hr_timesheet_time_type
 #: model:ir.model.fields,field_description:hr_timesheet_time_type.field_project_time_type__create_uid
@@ -62,11 +78,6 @@ msgid "ID"
 msgstr "Id."
 
 #. module: hr_timesheet_time_type
-#: model:ir.model.fields,field_description:hr_timesheet_time_type.field_project_time_type____last_update
-msgid "Last Modified on"
-msgstr "Dernière modification le"
-
-#. module: hr_timesheet_time_type
 #: model:ir.model.fields,field_description:hr_timesheet_time_type.field_project_time_type__write_uid
 msgid "Last Updated by"
 msgstr "Dernière modification par"
@@ -98,3 +109,6 @@ msgstr "Type de temps"
 #: model:ir.model.fields,field_description:hr_timesheet_time_type.field_account_analytic_line__time_type_name
 msgid "Time Type Name"
 msgstr "Nom du type de temps"
+
+#~ msgid "Last Modified on"
+#~ msgstr "Dernière modification le"
