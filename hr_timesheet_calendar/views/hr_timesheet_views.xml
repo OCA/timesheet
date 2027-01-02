@@ -12,6 +12,7 @@
                 string="Timesheets"
                 date_start="date_time"
                 date_stop="date_time_end"
+                date_delay="unit_amount"
                 event_open_popup="1"
                 color="project_id"
                 quick_create="1"
